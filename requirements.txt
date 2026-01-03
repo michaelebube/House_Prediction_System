@@ -1,0 +1,15 @@
+# House Price Prediction System - Dependencies
+
+# Web Framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+
+# Machine Learning
+scikit-learn==1.8.0
+numpy==2.4.0
+
+# Data validation
+pydantic==2.10.5
+
+# Server
+gunicorn==21.2.0

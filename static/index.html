@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>California House Price Predictor</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏠 California House Price Predictor</h1>
+            <p class="subtitle">Predict house prices using Machine Learning</p>
+        </header>
+
+        <main>
+            <form id="prediction-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="MedInc">
+                            <span class="label-text">Median Income</span>
+                            <span class="label-unit">(in $10,000s)</span>
+                        </label>
+                        <input type="number" id="MedInc" name="MedInc" step="0.01" min="0" required
+                            placeholder="e.g., 8.32 = $83,200">
+                        <span class="hint">Block group median income</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="HouseAge">
+                            <span class="label-text">House Age</span>
+                            <span class="label-unit">(years)</span>
+                        </label>
+                        <input type="number" id="HouseAge" name="HouseAge" step="1" min="0" required
+                            placeholder="e.g., 41">
+                        <span class="hint">Median house age in block</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="AveRooms">
+                            <span class="label-text">Average Rooms</span>
+                            <span class="label-unit">(per household)</span>
+                        </label>
+                        <input type="number" id="AveRooms" name="AveRooms" step="0.01" min="0" required
+                            placeholder="e.g., 6.98">
+                        <span class="hint">Average rooms per household</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="AveBedrms">
+                            <span class="label-text">Average Bedrooms</span>
+                            <span class="label-unit">(per household)</span>
+                        </label>
+                        <input type="number" id="AveBedrms" name="AveBedrms" step="0.01" min="0" required
+                            placeholder="e.g., 1.02">
+                        <span class="hint">Average bedrooms per household</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Population">
+                            <span class="label-text">Population</span>
+                            <span class="label-unit">(block group)</span>
+                        </label>
+                        <input type="number" id="Population" name="Population" step="1" min="0" required
+                            placeholder="e.g., 322">
+                        <span class="hint">Total block population</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="AveOccup">
+                            <span class="label-text">Average Occupancy</span>
+                            <span class="label-unit">(members/household)</span>
+                        </label>
+                        <input type="number" id="AveOccup" name="AveOccup" step="0.01" min="0" required
+                            placeholder="e.g., 2.56">
+                        <span class="hint">Average household members</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Latitude">
+                            <span class="label-text">Latitude</span>
+                            <span class="label-unit">(32° - 42°)</span>
+                        </label>
+                        <input type="number" id="Latitude" name="Latitude" step="0.01" min="32" max="42" required
+                            placeholder="e.g., 37.88">
+                        <span class="hint">California latitude range</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Longitude">
+                            <span class="label-text">Longitude</span>
+                            <span class="label-unit">(-125° - -114°)</span>
+                        </label>
+                        <input type="number" id="Longitude" name="Longitude" step="0.01" min="-125" max="-114" required
+                            placeholder="e.g., -122.23">
+                        <span class="hint">California longitude range</span>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" id="predict-btn">
+                        <span class="btn-text">Predict Price</span>
+                        <span class="btn-loader" style="display: none;">⏳</span>
+                    </button>
+                    <button type="button" id="sample-btn" class="secondary">
+                        Load Sample Data
+                    </button>
+                    <button type="reset" class="tertiary">Clear Form</button>
+                </div>
+            </form>
+
+            <div id="result-container" class="result-container" style="display: none;">
+                <div class="result-card">
+                    <h2>Predicted House Price</h2>
+                    <div id="predicted-price" class="price"></div>
+                    <p id="confidence-info" class="confidence"></p>
+                </div>
+            </div>
+
+            <div id="error-container" class="error-container" style="display: none;">
+                <p id="error-message"></p>
+            </div>
+        </main>
+
+        <footer>
+            <p>Built with FastAPI & scikit-learn | California Housing Dataset</p>
+            <p class="api-link">API Documentation: <a href="/docs" target="_blank">/docs</a></p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
